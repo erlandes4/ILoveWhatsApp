@@ -1,0 +1,110 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Data
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables
+.env
+.env.local
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Selenium/WebDriver
+chromedriver
+geckodriver
+
+# Configurações sensíveis
+config/credentials.yaml
+config/secrets.yaml
+
+# Outputs temporários
+data/output/*
+!data/output/.gitkeep
+
+# Downloads
+downloads/*
+!downloads/.gitkeep
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+.idea/
+*.iml
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Backups
+*.bak
+*.backup
+
+# Large files
+*.zip
+*.tar.gz
+*.rar
+
+# Planilhas de teste
+data/input/test_*.xlsx
+data/input/temp_*.xlsx
+
+# Arquivos de exemplo
+data/input/contatos_exemplo.xlsx

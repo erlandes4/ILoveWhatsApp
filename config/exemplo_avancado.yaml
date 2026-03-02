@@ -1,0 +1,246 @@
+# Configuração Avançada - WhatsApp Automation Bot
+# Copie este arquivo para src/config/config.yaml e ajuste conforme necessário
+
+whatsapp:
+  url: "https://web.whatsapp.com"
+  timeout_login: 120  # 2 minutos para login
+  timeout_element: 15  # 15 segundos para encontrar elementos
+
+browser:
+  headless: false
+  mode: "normal"  # normal, headless
+  download_path: "./downloads"
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+  additional_args:
+    - "--disable-blink-features=AutomationControlled"
+    - "--disable-web-security"
+    - "--disable-features=IsolateOrigins,site-per-process"
+
+# Configurações de performance
+delivery:
+  delay_between_messages: 5.0  # segundos entre mensagens
+  max_retries: 5               # tentativas para enviar cada mensagem
+  retry_delay: 10.0           # segundos entre tentativas
+  group_sending: false        # enviar para grupos
+  
+  # Configurações avançadas de throttling
+  adaptive_delay: true         # ajusta delay automaticamente
+  min_delay: 2.0              # delay mínimo
+  max_delay: 10.0             # delay máximo
+  delay_increment: 0.5        # incremento do delay após falha
+
+# Configurações da planilha
+spreadsheet:
+  default_sheet: "Contatos"
+  phone_column: "telefone"
+  name_column: "nome"
+  required_columns:
+    - "telefone"
+    - "nome"
+  optional_columns:
+    - "email"
+    - "empresa"
+    - "cargo"
+    - "ultimo_contato"
+  date_format: "%d/%m/%Y %H:%M"
+  datetime_format: "%Y-%m-%d %H:%M:%S"
+  
+  # Mapeamento de colunas personalizado
+  column_mapping:
+    telefone: ["telefone", "celular", "phone", "numero"]
+    nome: ["nome", "name", "contato", "pessoa"]
+    email: ["email", "e-mail", "correio"]
+
+# Configurações de mensagem
+message:
+  # Templates disponíveis
+  templates:
+    padrao: "Olá {{nome}}! Esta é uma mensagem automática do sistema."
+    lembrete: "Olá {{nome}}, lembrete: seu vencimento é {{data_vencimento}}."
+    promocao: "Olá {{nome}}! Temos uma promoção especial para você!"
+  
+  default_template: "padrao"
+  
+  # Variáveis disponíveis
+  variables:
+    nome: "nome"
+    telefone: "telefone"
+    empresa: "empresa"
+    cargo: "cargo"
+    data_vencimento: "vencimento"
+    valor: "valor"
+    hoje: "hoje"
+    
+  # Formatação de valores
+  formatting:
+    currency_prefix: "R$"
+    decimal_separator: ","
+    thousands_separator: "."
+    
+  # Anexos
+  include_attachment: false
+  attachment_path: "./attachments"
+  allowed_extensions:
+    - ".pdf"
+    - ".jpg"
+    - ".png"
+    - ".docx"
+    - ".xlsx"
+
+# Configurações de log
+logging:
+  level: "DEBUG"  # DEBUG, INFO, WARNING, ERROR
+  file: "./logs/whatsapp_bot.log"
+  max_size: "50 MB"
+  rotation: "1 day"
+  compression: "zip"
+  
+  # Logs separados
+  separate_logs:
+    errors: "./logs/errors.log"
+    debug: "./logs/debug.log"
+    audit: "./logs/audit.log"
+    
+  # Formato personalizado
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {module}:{function}:{line} | {message}"
+
+# Configurações de segurança
+security:
+  validate_phone_numbers: true
+  min_phone_length: 10
+  max_phone_length: 15
+  allowed_country_codes:
+    - "55"  # Brasil
+    - "1"   # EUA/Canadá
+    - "34"  # Espanha
+    - "49"  # Alemanha
+    
+  # Filtros de segurança
+  filters:
+    block_duplicates: true
+    validate_email: false
+    check_blacklist: true
+    
+  # Blacklist de números
+  blacklist:
+    - "9999999999"
+    - "8888888888"
+    
+  # Whitelist (opcional)
+  whitelist: []
+
+# Configurações de relatório
+report:
+  generate_report: true
+  report_path: "./data/output"
+  report_format: "excel"  # excel, csv, json
+  
+  # Campos do relatório
+  include_fields:
+    - "telefone"
+    - "nome"
+    - "status"
+    - "tentativas"
+    - "erro"
+    - "enviado_em"
+    - "processado_em"
+    
+  # Opções avançadas
+  options:
+    include_timestamps: true
+    include_original_data: true
+    compress_report: false
+    
+  # Templates de relatório
+  templates:
+    resumo: "./config/report_templates/resumo.html"
+    detalhado: "./config/report_templates/detalhado.html"
+
+# Configurações de processamento em lote
+batch:
+  max_workers: 1
+  batch_size: 100
+  pause_between_batches: 30
+  
+  # Retry em lote
+  batch_retry:
+    enabled: true
+    max_retries: 3
+    retry_delay: 300  # 5 minutos
+
+# Configurações de notificação
+notifications:
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender_email: "seu_email@gmail.com"
+    recipient_emails:
+      - "admin@empresa.com"
+    
+  webhook:
+    enabled: false
+    url: "https://api.seusistema.com/webhook"
+    events:
+      - "start"
+      - "complete"
+      - "error"
+      - "progress"
+
+# Configurações de monitoramento
+monitoring:
+  health_check:
+    enabled: true
+    interval: 60  # segundos
+    
+  performance:
+    track_response_times: true
+    track_success_rate: true
+    
+  alerts:
+    success_rate_threshold: 80  # porcentagem
+    response_time_threshold: 10  # segundos
+
+# Configurações de teste
+testing:
+  dry_run: false
+  test_mode: false
+  max_test_records: 10
+  
+  # Dados de teste
+  test_data:
+    telefone: "5511999999999"
+    nome: "Usuário de Teste"
+
+# Configurações de internacionalização
+i18n:
+  language: "pt-BR"
+  timezone: "America/Sao_Paulo"
+  date_format: "DD/MM/YYYY"
+  time_format: "HH:mm"
+  
+  # Mensagens traduzidas
+  messages:
+    success: "Mensagem enviada com sucesso!"
+    error: "Erro ao enviar mensagem."
+    login_prompt: "Escaneie o QR Code para fazer login."
+    sending: "Enviando mensagem..."
+
+# Configurações de backup
+backup:
+  enabled: true
+  backup_path: "./backups"
+  retention_days: 7
+  
+  # O que fazer backup
+  backup_items:
+    - "./data/input/*.xlsx"
+    - "./data/output/*.xlsx"
+    - "./logs/*.log"
+    - "./src/config/config.yaml"
+
+# Configurações de atualização
+auto_update:
+  enabled: false
+  check_interval: 86400  # 24 horas em segundos
+  github_repo: "seu-usuario/whatsapp-automation"

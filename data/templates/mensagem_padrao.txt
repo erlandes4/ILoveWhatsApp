@@ -1,0 +1,14 @@
+Olá {{nome}}!
+
+Espero que esteja bem! 
+
+Esta é uma mensagem automática enviada pelo nosso sistema de comunicação.
+
+Dados do seu registro:
+• Número: {{numero}}
+• Data de referência: {{data}}
+
+Se tiver alguma dúvida, não hesite em responder esta mensagem.
+
+Atenciosamente,
+Sistema de Automação

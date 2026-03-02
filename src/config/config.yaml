@@ -1,0 +1,65 @@
+# Configurações do Bot de Automação WhatsApp
+
+# Configurações do WhatsApp Web
+whatsapp:
+  url: "https://web.whatsapp.com"
+  timeout_login: 120  # segundos para login manual (2 minutos)
+  timeout_element: 15  # segundos para encontrar elementos
+
+# Configurações do navegador
+browser:
+  headless: false  # modo headless (sem interface)
+  download_path: "./downloads"
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+# Configurações de envio
+delivery:
+  delay_between_messages: 3.0  # segundos entre mensagens
+  max_retries: 3  # tentativas para enviar cada mensagem
+  retry_delay: 5.0  # segundos entre tentativas
+  group_sending: false  # enviar para grupos
+
+# Configurações da planilha
+spreadsheet:
+  default_sheet: "Contatos"
+  phone_column: "numero"
+  name_column: "nome"
+  required_columns:
+    - "numero"
+    - "nome"
+  date_format: "%d/%m/%Y"
+
+# Configurações de mensagem
+message:
+  default_template: "Olá {{nome}}! Esta é uma mensagem automática. Seu número é {{numero}} VAI TOMANDO VAI TOMANDO VAI TOMANDO VAI TOMANDO VAI TOMANDO."
+  variables:
+    nome: "nome"
+    numero: "numero"
+    data: "hoje"
+  include_attachment: false
+  attachment_path: "./attachments"
+
+# Configurações de log
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "./logs/whatsapp_bot.log"
+  max_size: "10 MB"
+  rotation: "1 day"
+  compression: "zip"
+
+# Configurações de segurança
+security:
+  validate_phone_numbers: true
+  min_phone_length: 10
+  max_phone_length: 15
+  allowed_country_codes:
+    - "55"  # Brasil
+    - "1"   # EUA/Canadá
+
+# Configurações de relatório
+report:
+  generate_report: true
+  report_path: "./data/output"
+  report_format: "excel"  # excel, csv, json
+  include_timestamps: true
+  include_status: true
